@@ -4,6 +4,7 @@ use App\Http\Controllers\BookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\BookCategoryController;
 use App\Http\Controllers\CategoryController;
 
 Route::get('/user', function (Request $request) {
@@ -26,3 +27,9 @@ Route::put('/books/{book}/author', [BookController::class, 'updateAuthor']);
 Route::delete('/books/{book}/author', [BookController::class, 'removeAuthor']);
 
 Route::apiResource('categories', CategoryController::class);
+
+Route::post('/books/{id}/categories/attach', [BookCategoryController::class, 'attach']);
+Route::delete('/books/{id}/categories/detach', [BookCategoryController::class, 'detach']);
+Route::put('/books/{id}/categories/sync', [BookCategoryController::class, 'sync']);
+Route::post('/books/{id}/categories/sync-without-detaching', [BookCategoryController::class, 'syncWithoutDetaching']);
+Route::patch('/books/{id}/categories/toggle', [BookCategoryController::class, 'toggle']);
