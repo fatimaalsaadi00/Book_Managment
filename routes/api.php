@@ -4,6 +4,7 @@ use App\Http\Controllers\BookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -23,3 +24,5 @@ Route::post('/authors/{author}/books', [AuthorController::class, 'storeBook']);
 Route::get('/books/{book}/author', [BookController::class, 'author']);
 Route::put('/books/{book}/author', [BookController::class, 'updateAuthor']);
 Route::delete('/books/{book}/author', [BookController::class, 'removeAuthor']);
+
+Route::apiResource('categories', CategoryController::class);
