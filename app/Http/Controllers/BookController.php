@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Books\StoreBookRequest;
+use App\Models\Author;
 use App\Models\Book;
 use Illuminate\Http\Request;
 
@@ -57,5 +58,33 @@ class BookController extends Controller
     {
         $book = Book::where('id',$id)->firstOrFail();
         $book ->delete();
+    }
+    public function author(string $bookId)
+    {
+        $book = Book::where('id', $bookId)->firstOrFail();
+        return response()->json($book->author);
+    }
+    public function updateAuthor(Request $request, string $bookId)
+    {
+        $request->validate([
+            'author_id' => 'required|exists:authors,id',
+        ]);
+
+        $book = Book::where('id', $bookId)->firstOrFail();
+        $author = Author::where('id', $request->author_id)->firstOrFail();
+
+        $book->author()->associate($author);
+        $book->save();
+
+        return response()->json($book);
+    }
+    public function removeAuthor(string $bookId)
+    {
+        $book = Book::where('id', $bookId)->firstOrFail();
+
+        $book->author()->dissociate();
+        $book->save();
+
+        return response()->json($book);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Authors\StoreAuthorRequest;
 use App\Http\Requests\Authors\UpdateAuthorRequest;
+use App\Http\Requests\Books\StoreBookRequest;
 use App\Models\Author;
 use Illuminate\Http\Request;
 
@@ -56,5 +57,18 @@ class AuthorController extends Controller
         $author = Author::where('id', $id)->firstOrFail();
         $author->delete();
         return response()->json(['message' => 'Author deleted successfully']);
+    }
+    public function books(string $authorId)
+    {
+        $author = Author::where('id', $authorId)->firstOrFail();
+        $books = $author->books;
+        return response()->json($books);
+    }
+    public function storeBook(StoreBookRequest $request, string $authorId)
+    {
+        $author = Author::where('id', $authorId)->firstOrFail();
+        $data = $request->validated();
+        $book = $author->books()->create($data);
+        return response()->json($book, 201);
     }
 }

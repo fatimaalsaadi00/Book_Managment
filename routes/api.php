@@ -17,3 +17,9 @@ Route::delete('books/{id}', [BookController::class, 'destroy']);
 
 
 Route::apiResource('authors', AuthorController::class);
+
+Route::get('/authors/{author}/books', [AuthorController::class, 'books']);
+Route::post('/authors/{author}/books', [AuthorController::class, 'storeBook']);
+Route::get('/books/{book}/author', [BookController::class, 'author']);
+Route::put('/books/{book}/author', [BookController::class, 'updateAuthor']);
+Route::delete('/books/{book}/author', [BookController::class, 'removeAuthor']);

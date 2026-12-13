@@ -24,8 +24,8 @@ class StoreBookRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string'],
-            'author' => ['required', 'string'],
-            'description' => ['nullable', 'string'],
+            'author_id' => ['nullable', 'string'],
+            'description' => ['nullable', 'exists:authors,id'],
             
         ];
     }

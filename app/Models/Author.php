@@ -13,5 +13,10 @@ class Author extends Model
         'age',
         'email',
     ];
+    public function books()
+    {
+        return $this->hasMany(Book::class);
+    }
+
 }
     //
